@@ -31,7 +31,7 @@ export function TentangKontak() {
           </div>
           <div className="flex gap-2">
             <span className="font-semibold text-[#2563eb]">Berbayar:</span>
-            <span>PLUS Rp27.000 (maks 10 guru, logo sekolah) · PRO Rp51.000 (guru tanpa batas, GPS & peta lokasi, Kepala Sekolah verifikasi izin) — per semester</span>
+            <span>PLUS Rp21.000 (maks 10 guru, logo sekolah) · PRO Rp38.000 (guru tanpa batas, GPS & peta lokasi, Kepala Sekolah verifikasi izin) — per semester</span>
           </div>
         </div>
       </div>

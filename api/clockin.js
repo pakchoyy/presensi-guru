@@ -53,7 +53,7 @@ async function findGuruByToken(supabase, token) {
 async function getSekolah(supabase, g) {
   const q = supabase
     .from("cloud_guru_sekolah")
-    .select("id, nama, lat, lng, radius_meter, jam_masuk, jam_pulang, toleransi_menit, mulai_masuk, batas_pulang, hari_aktif, libur, paket, paket_sampai, tz_menit");
+    .select("*"); // "*" supaya aman bila kolom validasi_lokasi (00313) belum ada
   const { data } = await (g.sekolah_uuid ? q.eq("id", g.sekolah_uuid) : q.eq("owner_user_id", g.user_id)).limit(1).maybeSingle();
   if (!data) return null;
   const { tanggal } = waktuSekolah(data.tz_menit);
@@ -61,7 +61,7 @@ async function getSekolah(supabase, g) {
   return {
     ...data,
     // GPS/radius hanya untuk PRO & masa coba.
-    gps: data.paket === "PRO" && (!data.paket_sampai || data.paket_sampai > Date.now()),
+    gps: data.paket === "PRO" && (!data.paket_sampai || data.paket_sampai > Date.now()) && data.validasi_lokasi !== false,
     hariKerja: hari.includes(new Date(`${tanggal}T00:00:00Z`).getUTCDay())
       && !String(data.libur || "").split(",").includes(tanggal),
     jamMasuk: data.jam_masuk || "07:00",

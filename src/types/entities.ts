@@ -10,6 +10,8 @@ export interface School {
   lat?: number;
   lng?: number;
   radiusMeter?: number;       // default 100
+  /** PRO: false = admin mematikan cek GPS/radius, guru presensi selfie saja. Default true. */
+  validasiLokasi?: boolean;
   jamMasukStandar?: string;   // "HH:MM" — default "07:00"
   jamPulangStandar?: string;  // "HH:MM" — default "15:00"
   toleransiTerlambatMenit?: number; // default 15

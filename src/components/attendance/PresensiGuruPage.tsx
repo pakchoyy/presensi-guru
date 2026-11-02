@@ -88,7 +88,7 @@ function SelfAbsenPanel({
   const { toast } = useToast();
   const { setActivePage, tier } = useApp();
   // GPS, radius & peta hanya di PRO/masa coba; paket lain selfie wajah saja.
-  const mapOK = tier === Tier.PRO;
+  const mapOK = tier === Tier.PRO && school?.validasiLokasi !== false;
   // null = belum dicek; tombol presensi baru muncul setelah pasti hari kerja.
   const [hariKerja, setHariKerja] = useState<boolean | null>(null);
   const [existing, setExisting] = useState<TeacherAttendance | undefined>();

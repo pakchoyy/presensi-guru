@@ -199,7 +199,7 @@ export function UpgradePage() {
         name="PLUS"
         tagline="Buat sekolah kecil"
         price={PLUS_PRICE}
-        perMonth="cuma ±Rp4.500/bulan"
+        perMonth="cuma ±Rp3.500/bulan"
         bullets={["Maks 10 guru", "1 HP admin (data aman di cloud)", "Absen selfie wajah", "Logo sekolah di laporan", "Atur kalender libur", "Rekap & pengingat"]}
         accentColor="#2563eb"
         isCurrent={tier === Tier.PLUS}
@@ -212,7 +212,7 @@ export function UpgradePage() {
         name="PRO"
         tagline="Semua di PLUS, plus:"
         price={PRO_PRICE}
-        perMonth="cuma ±Rp8.500/bulan"
+        perMonth="cuma ±Rp6.300/bulan"
         bullets={["Guru tanpa batas", "3 HP admin", "Absen GPS + selfie + peta lokasi", "Kepala Sekolah verifikasi izin", "Program Affiliate", "Bebas iklan"]}
         accentColor="#f59e0b"
         isCurrent={false}
@@ -224,7 +224,7 @@ export function UpgradePage() {
 
       <div className="rounded-xl p-4 mb-3 border border-[#f59e0b]/40 bg-[rgba(245,158,11,0.08)]">
         <div className="text-[0.9rem] font-extrabold text-[var(--text)] mb-1">
-          Cuma ±Rp8.500 sebulan untuk semua guru tanpa batas.
+          Cuma ±Rp6.300 sebulan untuk semua guru tanpa batas.
         </div>
         <p className="text-[0.74rem] text-[var(--text-light)] leading-relaxed">
           Absen guru tercatat rapi dengan GPS + selfie + peta lokasi, izin disetujui Kepala Sekolah dari HP, dan data aman di cloud

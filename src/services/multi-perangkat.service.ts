@@ -46,6 +46,7 @@ interface BarisSekolah {
   lat: number | null;
   lng: number | null;
   radius_meter: number;
+  validasi_lokasi?: boolean | null;
   jam_masuk: string;
   jam_pulang: string;
   toleransi_menit: number;
@@ -228,6 +229,7 @@ function sekolahLokalDari(s: BarisSekolah, lama?: School): School {
     lat: u(s.lat),
     lng: u(s.lng),
     radiusMeter: s.radius_meter,
+    validasiLokasi: s.validasi_lokasi !== false,
     jamMasukStandar: s.jam_masuk,
     jamPulangStandar: s.jam_pulang,
     toleransiTerlambatMenit: s.toleransi_menit,
@@ -595,31 +597,33 @@ export const adminCloud = {
   async daftarkanSekolah(school: School, adminTeacher?: Teacher | null): Promise<string | null> {
     const uid = await this.siap();
     if (!uid) return null;
-    const { data, error } = await supabase
-      .from("cloud_guru_sekolah")
-      .upsert(
-        {
-          owner_user_id: uid,
-          local_id: school.id,
-          nama: school.nama,
-          lat: n(school.lat),
-          lng: n(school.lng),
-          radius_meter: school.radiusMeter ?? 100,
-          jam_masuk: school.jamMasukStandar ?? "07:00",
-          jam_pulang: school.jamPulangStandar ?? "15:00",
-          toleransi_menit: school.toleransiTerlambatMenit ?? 15,
-          mulai_masuk: n(school.mulaiPresensiMasuk),
-          batas_pulang: n(school.batasPresensiPulang),
-          hari_aktif: getActiveDays(adminTeacher ?? undefined).join(","),
-          // Zona jam HP admin: server mengisi jam presensi dengan zona ini. Paket dihitung server (00312).
-          tz_menit: -new Date().getTimezoneOffset(),
-          libur: await liburKalender(),
-          diubah_pada: timestamp(),
-        },
-        { onConflict: "owner_user_id" },
-      )
-      .select("id")
-      .single();
+    const baris: Record<string, unknown> = {
+      owner_user_id: uid,
+      local_id: school.id,
+      nama: school.nama,
+      lat: n(school.lat),
+      lng: n(school.lng),
+      radius_meter: school.radiusMeter ?? 100,
+      jam_masuk: school.jamMasukStandar ?? "07:00",
+      jam_pulang: school.jamPulangStandar ?? "15:00",
+      toleransi_menit: school.toleransiTerlambatMenit ?? 15,
+      mulai_masuk: n(school.mulaiPresensiMasuk),
+      batas_pulang: n(school.batasPresensiPulang),
+      hari_aktif: getActiveDays(adminTeacher ?? undefined).join(","),
+      // Zona jam HP admin: server mengisi jam presensi dengan zona ini. Paket dihitung server (00312).
+      tz_menit: -new Date().getTimezoneOffset(),
+      libur: await liburKalender(),
+      diubah_pada: timestamp(),
+    };
+    if (school.validasiLokasi !== undefined) baris.validasi_lokasi = school.validasiLokasi;
+    const kirim = (b: Record<string, unknown>) =>
+      supabase.from("cloud_guru_sekolah").upsert(b, { onConflict: "owner_user_id" }).select("id").single();
+    let { data, error } = await kirim(baris);
+    // shortcut: kolom validasi_lokasi (00313) belum ada di DB → kirim ulang tanpa kolom itu.
+    if (error && /validasi_lokasi/.test(error.message)) {
+      delete baris.validasi_lokasi;
+      ({ data, error } = await kirim(baris));
+    }
     if (error) throw new Error(error.message);
     return data?.id ?? null;
   },

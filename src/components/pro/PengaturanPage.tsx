@@ -96,6 +96,7 @@ export function PengaturanPage() {
   const [editLat, setEditLat] = useState<string>(school?.lat?.toString() ?? "");
   const [editLng, setEditLng] = useState<string>(school?.lng?.toString() ?? "");
   const [editRadius, setEditRadius] = useState<number>(school?.radiusMeter ?? 100);
+  const [editValidasi, setEditValidasi] = useState<boolean>(school?.validasiLokasi !== false);
   const [editJamMasuk, setEditJamMasuk] = useState<string>(school?.jamMasukStandar ?? "07:00");
   const [editJamPulang, setEditJamPulang] = useState<string>(school?.jamPulangStandar ?? "15:00");
   const [editToleransi, setEditToleransi] = useState<number>(school?.toleransiTerlambatMenit ?? 15);
@@ -112,6 +113,7 @@ export function PengaturanPage() {
     setEditLat(school.lat?.toString() ?? "");
     setEditLng(school.lng?.toString() ?? "");
     setEditRadius(school.radiusMeter ?? 100);
+    setEditValidasi(school.validasiLokasi !== false);
     setEditJamMasuk(school.jamMasukStandar ?? "07:00");
     setEditJamPulang(school.jamPulangStandar ?? "15:00");
     setEditToleransi(school.toleransiTerlambatMenit ?? 15);
@@ -1157,6 +1159,15 @@ export function PengaturanPage() {
           </div>
         )}
 
+        {/* Validasi lokasi (PRO): OFF = guru presensi selfie saja, tanpa GPS/radius */}
+        <label className="flex items-center justify-between gap-3 mb-3 cursor-pointer">
+          <span>
+            <span className="block text-[0.78rem] font-bold text-[var(--text)]">Validasi lokasi</span>
+            <span className="block text-[0.66rem] text-[var(--text-light)]">{editValidasi ? "Guru harus di dalam radius sekolah saat presensi." : "Mati: guru presensi pakai foto wajah saja, tanpa cek lokasi."}</span>
+          </span>
+          <input type="checkbox" checked={editValidasi} onChange={(e) => setEditValidasi(e.target.checked)} className="w-5 h-5 accent-[#2563eb] flex-shrink-0" />
+        </label>
+
         {/* Radius */}
         <div className="mb-3">
           <div className="flex items-center justify-between mb-1">
@@ -1255,6 +1266,7 @@ export function PengaturanPage() {
                 lat: mapOK ? lat : school.lat,
                 lng: mapOK ? lng : school.lng,
                 radiusMeter: mapOK ? editRadius : school.radiusMeter,
+                validasiLokasi: mapOK ? editValidasi : school.validasiLokasi,
                 jamMasukStandar: editJamMasuk,
                 jamPulangStandar: editJamPulang,
                 toleransiTerlambatMenit: editToleransi,
