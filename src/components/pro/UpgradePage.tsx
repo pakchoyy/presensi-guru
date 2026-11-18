@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useApp } from "@/contexts/AppContext";
-import { PRO_PRICE, PLUS_PRICE, KREACY_PLUS_URL, KREACY_PRO_URL, LICENSE_DURATION_DAYS, DAY_MS } from "@/lib/constants";
+import { PRO_PRICE, PLUS_PRICE, KREACY_PLUS_URL, KREACY_PRO_URL, LICENSE_DURATION_DAYS, DAY_MS, WA_ADMIN } from "@/lib/constants";
 import { isPro, asTier, isOnTrial, trialDaysRemaining } from "@/lib/features";
 import { licenseService } from "@/services/license.service";
 import { licenseRepo } from "@/repositories/dexie/license.repo";
@@ -56,7 +56,7 @@ export function UpgradePage() {
     const msg = encodeURIComponent(
       "Halo Pak Choyy, saya mau beli lisensi PRO Presensi Yuk | Guru\nEmail: " + (teacher?.email || email || "")
     );
-    window.open(`https://wa.me/6289530713597?text=${msg}`, "_blank");
+    window.open(`https://wa.me/${WA_ADMIN}?text=${msg}`, "_blank");
   };
 
   const handleCheckEmail = async () => {

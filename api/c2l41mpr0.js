@@ -1,6 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import { createHmac, timingSafeEqual } from "crypto";
 
+// Nomor WhatsApp admin (samakan dengan WA_ADMIN di src/lib/constants.ts).
+const WA_ADMIN = "6285600410357";
+
 // Link klaim dibuat toko Kreacy untuk pesanan yang sudah dibayar:
 // ?t=<KLAIM_TOKEN_PLUS|KLAIM_TOKEN_PRO>&order=<id pesanan>&sig=<HMAC(id pesanan)>&sig2=<HMAC("v2:" + t + ":" + id pesanan)>.
 // sig2 mengikat paket ke pesanan, jadi t tidak bisa ditukar (mis. ke token PRO atau dari link Siswa).
@@ -137,7 +140,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135d
   <div class="error-box">
     <div class="err">${error}</div>
   </div>
-  <button class="btn btn-copy" onclick="window.open('https://wa.me/6289530713597?text=Halo%20Pak%20Choyy%2C%20stok%20kode%20PRO%20habis.%20Tolong%20diisi%20ulang.','_blank')">💬 Hubungi Admin</button>
+  <button class="btn btn-copy" onclick="window.open('https://wa.me/${WA_ADMIN}?text=Halo%20Pak%20Choyy%2C%20stok%20kode%20PRO%20habis.%20Tolong%20diisi%20ulang.','_blank')">💬 Hubungi Admin</button>
   `}
 </div>
 <div class="footer">
