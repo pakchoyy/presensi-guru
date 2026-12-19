@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { createHmac, timingSafeEqual } from "crypto";
 
 // Nomor WhatsApp admin (samakan dengan WA_ADMIN di src/lib/constants.ts).
-const WA_ADMIN = "6285600410357";
+const WA_ADMIN = "6285701005745";
 
 // Link klaim dibuat toko Kreacy untuk pesanan yang sudah dibayar:
 // ?t=<KLAIM_TOKEN_PLUS|KLAIM_TOKEN_PRO>&order=<id pesanan>&sig=<HMAC(id pesanan)>&sig2=<HMAC("v2:" + t + ":" + id pesanan)>.
